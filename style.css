@@ -1,12 +1,27 @@
 @import url('https://fonts.googleapis.com/css?family=Montserrat&display=swap');
 
+:root {
+  --primary-color: #fff;
+  --bg-color: #224941;
+  --circle-color: #010f1c;
+  --gradient-color-start: #55b7a4;
+  --gradient-color-mid: #4ca493;
+  --gradient-color-hold: #fff;
+  --gradient-color-end-start: #336d62;
+  --gradient-color-end: #2a5b52;
+
+  --total-time: 7.5s;
+  --breathe-time: 3s; /* (7.5 / 5) * 2 */
+  --hold-time: 1.5s; /* 7.5 / 5 */
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
-  background: #224941 url('./img/bg.jpg') no-repeat center center/cover;
-  color: #fff;
+  background: var(--bg-color) url('./img/bg.jpg') no-repeat center center/cover;
+  color: var(--primary-color);
   font-family: 'Montserrat', sans-serif;
   min-height: 100vh;
   overflow: hidden;
@@ -14,6 +29,19 @@ body {
   flex-direction: column;
   align-items: center;
   margin: 0;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+h1 {
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
 }
 
 .container {
@@ -25,10 +53,11 @@ body {
   width: 300px;
   position: relative;
   transform: scale(1);
+  transition: transform 0.4s ease-in-out;
 }
 
 .circle {
-  background-color: #010f1c;
+  background-color: var(--circle-color);
   height: 100%;
   width: 100%;
   border-radius: 50%;
@@ -40,12 +69,12 @@ body {
 
 .gradient-circle {
   background: conic-gradient(
-    #55b7a4 0%,
-    #4ca493 40%,
-    #fff 40%,
-    #fff 60%,
-    #336d62 60%,
-    #2a5b52 100%
+    var(--gradient-color-start) 0%,
+    var(--gradient-color-mid) 40%,
+    var(--gradient-color-hold) 40%,
+    var(--gradient-color-hold) 60%,
+    var(--gradient-color-end-start) 60%,
+    var(--gradient-color-end) 100%
   );
   height: 320px;
   width: 320px;
@@ -57,7 +86,7 @@ body {
 }
 
 .pointer {
-  background-color: #fff;
+  background-color: var(--primary-color);
   border-radius: 50%;
   height: 20px;
   width: 20px;
@@ -70,7 +99,7 @@ body {
   left: 140px;
   width: 20px;
   height: 190px;
-  animation: rotate 7.5s linear forwards infinite;
+  animation: rotate var(--total-time) linear forwards infinite;
   transform-origin: bottom center;
 }
 
@@ -78,36 +107,56 @@ body {
   from {
     transform: rotate(0deg);
   }
-
   to {
     transform: rotate(360deg);
   }
 }
 
 .container.grow {
-  animation: grow 3s linear forwards;
+  animation: grow var(--breathe-time) linear forwards;
+}
+
+.container.shrink {
+  animation: shrink var(--breathe-time) linear forwards;
 }
 
 @keyframes grow {
   from {
     transform: scale(1);
   }
-
   to {
     transform: scale(1.2);
   }
-}
-
-.container.shrink {
-  animation: shrink 3s linear forwards;
 }
 
 @keyframes shrink {
   from {
     transform: scale(1.2);
   }
-
   to {
     transform: scale(1);
+  }
+}
+
+#text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 600px) {
+  .container {
+    height: 250px;
+    width: 250px;
+  }
+
+  .gradient-circle {
+    height: 270px;
+    width: 270px;
+  }
+
+  .pointer-container {
+    height: 165px;
+    left: 115px;
   }
 }
